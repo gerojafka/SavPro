@@ -1,59 +1,48 @@
----
-layout: null
----
-<!doctype html>
-<html lang="fr"><head>
+<!DOCTYPE html>
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Joyeux Noël · Savoie Provence</title>
-<meta name="theme-color" content="#08172e">
-<meta name="description" content="Un livre animé pour tous les cousins et cousines. Cliquer sur le livre pour découvrir les vœux.">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Joyeux Noël · Savoie Provence">
-<meta property="og:description" content="Un livre animé pour tous les cousins et cousines. Cliquer sur le livre pour découvrir les vœux.">
-<meta property="og:url" content="{{ page.url | absolute_url }}">
-<meta property="og:image" content="{{ '/noel-apercu.jpg' | absolute_url }}">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="720">
-<meta property="og:image:height" content="800">
-<meta property="og:image:alt" content="Couverture bleu nuit et or — Joyeux Noël · Savoie Provence">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="{{ '/noel-apercu.jpg' | absolute_url }}">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#08172e;color:#08172e}main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff4d2;background:radial-gradient(ellipse at 50% 40%,#154964,#08172e 73%);padding:10px 0 max(18px,env(safe-area-inset-bottom));gap:14px}
-video{display:block;width:100%;height:calc(100% - 80px);object-fit:contain;cursor:pointer;min-height:0}
-button,a{cursor:pointer;color:#142744;background:linear-gradient(120deg,#fbd68b,#fff3cb,#edbc68);font:600 17px Georgia,serif;border:1px solid #fff1bd;border-radius:32px;padding:13px 25px;box-shadow:0 6px 25px #0004;text-decoration:none}
-button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
-[hidden]{display:none}main.playing{padding:0}main.playing video{height:100%}main.playing button{display:none}
+<title>Joyeux Noël à tous les cousins et cousines !</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Touchez pour voir la vidéo.">
 
-#rotation{display:none;pointer-events:none;position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff4d2;background:#08172eee;border:1px solid #efcd87aa;padding:9px 16px;border-radius:26px;font:600 16px Georgia,serif}
-@media (max-width:640px) and (orientation:portrait){
- main.playing #rotation:not([hidden]){display:block}
-}
-</style></head>
-<body><main>
-<video playsinline preload="none" poster="noel.jpg" src="noel.mp4" aria-label="Joyeux Noël · Savoie Provence" controls></video>
-<button hidden>✦ &nbsp; Cliquer sur le livre</button>
-<a hidden href="noel.mp4">Voir la vidéo</a>
-<span id="rotation" role="status" hidden><span aria-hidden="true">↻ &nbsp;</span>Tourner l’écran</span>
-</main><script>
-const v=document.querySelector('video'), b=document.querySelector('button'), m=document.querySelector('main'), link=document.querySelector('a');
-const hint=document.getElementById('rotation');
-function updateBook(){
- const open=v.currentTime>=6.35;
- m.classList.toggle('open',open);
- hint.hidden=!open || v.currentTime>=10.35 || v.paused || v.ended;
-}
-for(const event of ['timeupdate','seeked','play','pause','ended','loadedmetadata'])v.addEventListener(event,updateBook);
-v.controls=false;b.hidden=false;
-function fallback(){m.classList.remove('playing');b.hidden=true;link.hidden=false;v.controls=true}
-function toggle(){if(v.paused){if(v.ended)v.currentTime=0;v.play().catch(fallback)}else v.pause()}
-v.onclick=toggle;b.onclick=toggle;
-v.onplay=()=>m.classList.add('playing');
-v.onpause=()=>{m.classList.remove('playing');b.textContent='Continuer'};
-v.onended=()=>{m.classList.remove('playing');b.textContent='↻  Revoir le livre'};
-v.onerror=fallback;
-document.onkeydown=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}};
-</script></body></html>
+<!-- Vignette WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gerojafka.github.io/SavPro/">
+<meta property="og:title" content="Joyeux Noël à tous les cousins et cousines !">
+<meta property="og:description" content="Touchez pour voir la vidéo.">
+<meta property="og:image" content="https://gerojafka.github.io/SavPro/vignette.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<style>
+  html, body { margin: 0; height: 100%; background: #0a2642; overflow: hidden; }
+  video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #lire {
+    position: fixed; inset: 0; width: 100%; border: 0; padding: 0; cursor: pointer;
+    background: transparent; display: flex; align-items: center; justify-content: center;
+  }
+  #lire[hidden] { display: none; }
+  #lire svg { width: 110px; height: 110px; filter: drop-shadow(0 4px 14px rgba(0,0,0,.5)); }
+</style>
+</head>
+<body>
+<video id="film" src="SavPro.mp4#t=0.001" controls playsinline preload="metadata"></video>
+<button id="lire" aria-label="Lire la vidéo">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="#b3202c" stroke="#fff" stroke-width="3"/>
+    <path d="M40 29 L74 50 L40 71 Z" fill="#fff"/>
+  </svg>
+</button>
+<script>
+  const film = document.getElementById('film');
+  const lire = document.getElementById('lire');
+  lire.addEventListener('click', () => {
+    film.play().catch(() => { lire.hidden = true; });
+  });
+  film.addEventListener('play', () => { lire.hidden = true; });
+  film.addEventListener('ended', () => { lire.hidden = false; });
+</script>
+</body>
+</html>
